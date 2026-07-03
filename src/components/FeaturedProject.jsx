@@ -44,11 +44,31 @@ const highlights = [
 ];
 
 const flow = [
-  { label: "FastAPI", icon: <Server className="h-4 w-4" /> },
-  { label: "Docker", icon: <Boxes className="h-4 w-4" /> },
-  { label: "GitHub Actions", icon: <GitBranch className="h-4 w-4" /> },
-  { label: "EKS", icon: <Layers3 className="h-4 w-4" /> },
-  { label: "RDS", icon: <Database className="h-4 w-4" /> },
+  {
+    label: "API Source",
+    detail: "FastAPI backend",
+    icon: <Server className="h-4 w-4" />,
+  },
+  {
+    label: "Container",
+    detail: "Docker image",
+    icon: <Boxes className="h-4 w-4" />,
+  },
+  {
+    label: "CI/CD",
+    detail: "GitHub Actions",
+    icon: <GitBranch className="h-4 w-4" />,
+  },
+  {
+    label: "Runtime",
+    detail: "EKS + ArgoCD",
+    icon: <Layers3 className="h-4 w-4" />,
+  },
+  {
+    label: "Data Layer",
+    detail: "RDS + Secrets",
+    icon: <Database className="h-4 w-4" />,
+  },
 ];
 
 function FeaturedProject() {
@@ -114,41 +134,77 @@ function FeaturedProject() {
         </motion.div>
 
         <motion.div
-          className="mb-8 rounded-[2rem] border border-white/10 bg-white/[0.035] p-5 backdrop-blur-xl md:p-6"
+          className="mb-8 overflow-hidden rounded-[2rem] border border-white/10 bg-white/[0.035] backdrop-blur-xl"
           initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.25 }}
           transition={{ duration: 0.7, ease: "easeOut", delay: 0.08 }}
         >
-          <div className="mb-5 flex items-center gap-3">
-            <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-cyan-400/10 text-cyan-300">
-              <Layers3 className="h-5 w-5" />
-            </div>
-            <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.25em] text-cyan-300">
-                Architecture Flow
-              </p>
-              <h3 className="text-xl font-bold text-white">
-                From source code to cloud deployment
-              </h3>
+          <div className="border-b border-white/10 p-5 md:p-6">
+            <div className="flex items-center gap-3">
+              <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-cyan-400/10 text-cyan-300">
+                <Layers3 className="h-5 w-5" />
+              </div>
+              <div>
+                <p className="text-xs font-semibold uppercase tracking-[0.25em] text-cyan-300">
+                  Architecture Flow
+                </p>
+                <h3 className="text-xl font-bold text-white">
+                  From source code to cloud deployment
+                </h3>
+              </div>
             </div>
           </div>
 
-          <div className="grid gap-3 md:grid-cols-5">
-            {flow.map((item, index) => (
-              <div key={item.label} className="relative">
-                <div className="rounded-2xl border border-white/10 bg-slate-950/50 p-4">
-                  <div className="mb-3 flex h-9 w-9 items-center justify-center rounded-xl bg-cyan-400/10 text-cyan-300">
-                    {item.icon}
-                  </div>
-                  <p className="font-semibold text-white">{item.label}</p>
-                </div>
+          <div className="relative p-5 md:p-6">
+            <div className="pointer-events-none absolute left-8 top-0 hidden h-full w-px bg-gradient-to-b from-transparent via-cyan-300/30 to-transparent md:block xl:hidden" />
 
-                {index < flow.length - 1 && (
-                  <ArrowRight className="absolute -right-4 top-1/2 hidden h-5 w-5 -translate-y-1/2 text-cyan-300/60 md:block" />
-                )}
-              </div>
-            ))}
+            <div className="grid gap-4 xl:grid-cols-5">
+              {flow.map((item, index) => (
+                <motion.div
+                  key={item.label}
+                  className="relative"
+                  initial={{ opacity: 0, y: 18 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.25 }}
+                  transition={{
+                    duration: 0.55,
+                    ease: "easeOut",
+                    delay: 0.1 + index * 0.06,
+                  }}
+                >
+                  <div className="group relative overflow-hidden rounded-2xl border border-white/10 bg-slate-950/55 p-5 transition hover:border-cyan-400/40 hover:bg-cyan-400/[0.055]">
+                    <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(34,211,238,0.12),transparent_45%)] opacity-0 transition group-hover:opacity-100" />
+
+                    <div className="relative flex items-start gap-4 xl:block">
+                      <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-cyan-400/10 text-cyan-300 ring-1 ring-cyan-400/20">
+                        {item.icon}
+                      </div>
+
+                      <div className="xl:mt-4">
+                        <p className="text-xs font-semibold uppercase tracking-[0.22em] text-cyan-300">
+                          Step {index + 1}
+                        </p>
+                        <p className="mt-1 text-lg font-bold text-white">
+                          {item.label}
+                        </p>
+                        <p className="mt-1 text-sm text-slate-400">
+                          {item.detail}
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+
+                  {index < flow.length - 1 && (
+                    <>
+                      <ArrowRight className="absolute -right-4 top-1/2 hidden h-5 w-5 -translate-y-1/2 text-cyan-300/70 xl:block" />
+
+                      <div className="mx-auto h-5 w-px bg-cyan-300/30 xl:hidden" />
+                    </>
+                  )}
+                </motion.div>
+              ))}
+            </div>
           </div>
         </motion.div>
 

@@ -1,5 +1,12 @@
 import { motion } from "framer-motion";
-import { ArrowRight, Cloud, Code2, ShieldCheck, Server } from "lucide-react";
+import {
+  ArrowRight,
+  Cloud,
+  Code2,
+  ShieldCheck,
+  Server,
+  Terminal,
+} from "lucide-react";
 
 const techStack = [
   "AWS",
@@ -10,23 +17,32 @@ const techStack = [
   "ArgoCD",
 ];
 
+const metrics = [
+  { label: "Primary focus", value: "DevOps" },
+  { label: "Cloud target", value: "AWS" },
+  { label: "Delivery style", value: "GitOps" },
+];
+
 function Hero() {
   return (
-    <section id="home" className="relative z-10 flex min-h-[calc(100vh-72px)] items-center overflow-hidden px-6 pt-20">
+    <section
+      id="home"
+      className="relative z-10 flex min-h-[calc(100vh-72px)] items-center overflow-hidden px-6 py-24"
+    >
       <div className="pointer-events-none absolute inset-0">
-        <div className="absolute left-1/2 top-24 h-72 w-72 -translate-x-1/2 rounded-full bg-cyan-400/20 blur-3xl" />
+        <div className="absolute left-1/2 top-24 h-72 w-72 -translate-x-1/2 rounded-full bg-cyan-400/15 blur-3xl" />
         <div className="absolute right-12 top-1/3 h-64 w-64 rounded-full bg-blue-500/10 blur-3xl" />
         <div className="absolute bottom-20 left-10 h-64 w-64 rounded-full bg-emerald-400/10 blur-3xl" />
       </div>
 
-      <div className="mx-auto grid w-full max-w-7xl items-center gap-14 lg:grid-cols-[1.08fr_0.92fr]">
+      <div className="mx-auto grid w-full max-w-7xl items-center gap-14 lg:grid-cols-[1.04fr_0.96fr]">
         <motion.div
           initial={{ opacity: 0, y: 28 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, ease: "easeOut" }}
         >
           <motion.div
-            className="mb-6 inline-flex items-center gap-2 rounded-full border border-cyan-400/20 bg-cyan-400/10 px-4 py-2 text-xs font-semibold uppercase tracking-[0.28em] text-cyan-300"
+            className="mb-6 inline-flex items-center gap-2 rounded-full border border-cyan-400/25 bg-cyan-400/10 px-4 py-2 text-xs font-semibold uppercase tracking-[0.28em] text-cyan-300 shadow-[0_0_28px_rgba(34,211,238,0.08)]"
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.15 }}
@@ -36,27 +52,46 @@ function Hero() {
           </motion.div>
 
           <motion.h1
-            className="max-w-4xl text-5xl font-black leading-[0.95] tracking-tight text-white md:text-6xl lg:text-7xl"
+            className="max-w-4xl text-5xl font-black leading-[0.98] tracking-tight text-white md:text-6xl lg:text-7xl"
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.28 }}
           >
             Sagar Dave
             <span className="block bg-gradient-to-r from-cyan-300 via-sky-300 to-white bg-clip-text text-transparent">
-              builds production-style cloud systems.
+              builds cloud delivery systems.
             </span>
           </motion.h1>
 
           <motion.p
-            className="mt-7 max-w-2xl text-lg leading-8 text-slate-300 md:text-xl"
+            className="mt-7 max-w-2xl text-base leading-8 text-slate-300 md:text-lg"
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.42 }}
           >
             I design and ship cloud-native DevOps workflows using AWS, Docker,
             Kubernetes, Terraform, GitHub Actions, ArgoCD, and real deployment
-            practices recruiters can actually verify.
+            practices recruiters can verify.
           </motion.p>
+
+          <motion.div
+            className="mt-8 grid max-w-2xl gap-3 sm:grid-cols-3"
+            initial={{ opacity: 0, y: 18 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7, delay: 0.5 }}
+          >
+            {metrics.map((item) => (
+              <div
+                key={item.label}
+                className="rounded-2xl border border-white/10 bg-white/[0.035] px-4 py-3 backdrop-blur"
+              >
+                <p className="text-[0.65rem] font-semibold uppercase tracking-[0.24em] text-cyan-300">
+                  {item.label}
+                </p>
+                <p className="mt-1 font-bold text-white">{item.value}</p>
+              </div>
+            ))}
+          </motion.div>
 
           <motion.div
             className="mt-9 flex flex-col gap-4 sm:flex-row"
@@ -98,20 +133,23 @@ function Hero() {
         </motion.div>
 
         <motion.div
-          className="relative mx-auto w-full max-w-lg"
+          className="relative mx-auto w-full max-w-xl"
           initial={{ opacity: 0, scale: 0.94, y: 24 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
           transition={{ duration: 0.9, delay: 0.35, ease: "easeOut" }}
         >
-          <div className="absolute inset-0 rounded-[2rem] bg-cyan-400/20 blur-3xl" />
+          <div className="absolute inset-0 rounded-[2rem] bg-cyan-400/18 blur-3xl" />
 
-          <div className="relative overflow-hidden rounded-[2rem] border border-white/10 bg-slate-950/70 p-6 shadow-2xl backdrop-blur-xl">
-            <div className="mb-6 flex items-center justify-between border-b border-white/10 pb-4">
+          <div className="relative overflow-hidden rounded-[2rem] border border-white/10 bg-slate-950/72 p-6 shadow-2xl backdrop-blur-xl">
+            <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(135deg,rgba(34,211,238,0.08),transparent_38%,rgba(59,130,246,0.08))]" />
+
+            <div className="relative mb-6 flex items-center justify-between border-b border-white/10 pb-4">
               <div>
                 <p className="text-xs uppercase tracking-[0.25em] text-cyan-300">
                   Live Portfolio
                 </p>
-                <h2 className="mt-1 text-xl font-bold text-white">
+                <h2 className="mt-1 flex items-center gap-2 text-xl font-bold text-white">
+                  <Terminal className="h-5 w-5 text-cyan-300" />
                   Cloud Delivery Console
                 </h2>
               </div>
@@ -120,7 +158,7 @@ function Hero() {
               </div>
             </div>
 
-            <div className="space-y-4">
+            <div className="relative space-y-4">
               <StatusCard
                 icon={<Cloud className="h-5 w-5" />}
                 title="AWS Amplify Hosting"
@@ -128,8 +166,8 @@ function Hero() {
               />
               <StatusCard
                 icon={<Code2 className="h-5 w-5" />}
-                title="GitHub CI-ready Workflow"
-                text="Code changes push cleanly through source control."
+                title="Source-Controlled Delivery"
+                text="Portfolio updates move through GitHub and Amplify deployment."
               />
               <StatusCard
                 icon={<Server className="h-5 w-5" />}
