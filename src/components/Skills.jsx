@@ -72,7 +72,7 @@ function Skills() {
   return (
     <section
       id="skills"
-      className="relative z-10 scroll-mt-24 overflow-hidden border-t border-white/10 px-6 py-24"
+      className="relative z-10 scroll-mt-16 overflow-hidden border-t border-white/10 px-6 pb-24 pt-14 md:pb-28 md:pt-20"
     >
       <div className="pointer-events-none absolute left-10 top-24 h-72 w-72 rounded-full bg-cyan-400/10 blur-3xl" />
       <div className="pointer-events-none absolute bottom-10 right-20 h-72 w-72 rounded-full bg-blue-500/10 blur-3xl" />

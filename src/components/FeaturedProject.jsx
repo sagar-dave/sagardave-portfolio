@@ -75,14 +75,14 @@ function FeaturedProject() {
   return (
     <section
       id="tradevault"
-      className="relative z-10 scroll-mt-28 overflow-hidden border-t border-white/10 px-6 py-24"
+      className="relative z-10 scroll-mt-16 overflow-hidden border-t border-white/10 px-6 pb-24 pt-14 md:pb-28 md:pt-20"
     >
       <div className="pointer-events-none absolute left-1/2 top-20 h-72 w-72 -translate-x-1/2 rounded-full bg-cyan-400/10 blur-3xl" />
       <div className="pointer-events-none absolute bottom-10 right-10 h-64 w-64 rounded-full bg-blue-500/10 blur-3xl" />
 
       <div className="relative mx-auto max-w-7xl">
         <motion.div
-          className="mb-14 grid gap-10 lg:grid-cols-[0.95fr_1.05fr] lg:items-end"
+          className="mb-14 grid gap-10 lg:grid-cols-[0.95fr_1.05fr] lg:items-start"
           initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.25 }}

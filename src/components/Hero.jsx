@@ -24,6 +24,30 @@ const metrics = [
 ];
 
 function Hero() {
+  const handleProjectClick = (event) => {
+    event.preventDefault();
+
+    const target = document.querySelector("#tradevault");
+
+    if (!target) return;
+
+    const navbarHeight = 72;
+    const sectionLandingOffset = window.innerWidth < 768 ? 45 : 65;
+
+    const targetPosition =
+      target.getBoundingClientRect().top +
+      window.scrollY -
+      navbarHeight +
+      sectionLandingOffset;
+
+    window.history.pushState(null, "", "#tradevault");
+
+    window.scrollTo({
+      top: targetPosition,
+      behavior: "smooth",
+    });
+  };
+
   return (
     <section
       id="home"
@@ -101,9 +125,10 @@ function Hero() {
           >
             <a
               href="#tradevault"
+              onClick={handleProjectClick}
               className="group inline-flex items-center justify-center gap-2 rounded-full bg-cyan-400 px-7 py-3 font-bold text-slate-950 shadow-[0_0_35px_rgba(34,211,238,0.25)] transition hover:bg-cyan-300"
             >
-              View TradeVault
+              View Projects
               <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" />
             </a>
 
@@ -111,7 +136,7 @@ function Hero() {
               href="/Sagar_Dave_Resume.pdf"
               className="inline-flex items-center justify-center rounded-full border border-white/15 bg-white/[0.03] px-7 py-3 font-bold text-slate-100 backdrop-blur transition hover:border-cyan-400/60 hover:text-cyan-300"
             >
-              Download Resume
+              View Resume
             </a>
           </motion.div>
 

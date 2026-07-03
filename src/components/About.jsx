@@ -28,7 +28,7 @@ function About() {
   return (
     <section
       id="about"
-      className="relative z-10 scroll-mt-32 overflow-hidden border-t border-white/10 px-6 py-28"
+      className="relative z-10 scroll-mt-16 overflow-hidden border-t border-white/10 px-6 pb-24 pt-14 md:pb-28 md:pt-20"
     >
       <div className="pointer-events-none absolute left-0 top-24 h-72 w-72 rounded-full bg-cyan-400/10 blur-3xl" />
       <div className="pointer-events-none absolute bottom-10 right-0 h-72 w-72 rounded-full bg-blue-500/10 blur-3xl" />
@@ -77,7 +77,7 @@ function About() {
         >
           <div className="space-y-5">
             <p className="leading-8 text-slate-300">
-              My recent work includes <span className="font-semibold text-white">TradeVault</span>, 
+              My recent work includes <span className="font-semibold text-white">TradeVault</span>,
               a cloud-native FastAPI trade journal API designed around a
               production-style DevOps workflow: Docker, AWS, Kubernetes,
               Terraform, GitHub Actions, ArgoCD, RDS PostgreSQL, ALB, and
