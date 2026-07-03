@@ -12,9 +12,12 @@ function AuraBackground() {
       {/* Soft vignette for expensive depth */}
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_0%,rgba(2,6,23,0.26)_48%,rgba(2,6,23,0.92)_100%)]" />
 
+      {/* Lightweight static mobile glow */}
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_top,rgba(34,211,238,0.10),transparent_42%),radial-gradient(circle_at_bottom,rgba(59,130,246,0.08),transparent_45%)] md:hidden" />
+
       {/* Animated cyan aura */}
       <motion.div
-        className="absolute left-1/2 top-[-16rem] h-[44rem] w-[44rem] -translate-x-1/2 rounded-full bg-cyan-400/15 blur-3xl"
+        className="hidden md:block absolute left-1/2 top-[-16rem] h-[44rem] w-[44rem] -translate-x-1/2 rounded-full bg-cyan-400/15 blur-3xl"
         animate={{
           scale: [1, 1.12, 1],
           opacity: [0.28, 0.48, 0.28],
@@ -29,7 +32,7 @@ function AuraBackground() {
 
       {/* Animated blue side aura */}
       <motion.div
-        className="absolute right-[-14rem] top-1/3 h-[38rem] w-[38rem] rounded-full bg-blue-600/14 blur-3xl"
+        className="hidden md:block absolute right-[-14rem] top-1/3 h-[38rem] w-[38rem] rounded-full bg-blue-600/14 blur-3xl"
         animate={{
           scale: [1.08, 1, 1.08],
           opacity: [0.22, 0.42, 0.22],
@@ -44,7 +47,7 @@ function AuraBackground() {
 
       {/* Emerald low glow */}
       <motion.div
-        className="absolute bottom-[-18rem] left-[-10rem] h-[36rem] w-[36rem] rounded-full bg-emerald-400/10 blur-3xl"
+        className="hidden md:block absolute bottom-[-18rem] left-[-10rem] h-[36rem] w-[36rem] rounded-full bg-emerald-400/10 blur-3xl"
         animate={{
           scale: [1, 1.16, 1],
           opacity: [0.16, 0.3, 0.16],

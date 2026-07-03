@@ -199,7 +199,7 @@ function FeaturedProject() {
                     <>
                       <ArrowRight className="absolute -right-4 top-1/2 hidden h-5 w-5 -translate-y-1/2 text-cyan-300/70 xl:block" />
 
-                      <div className="mx-auto h-5 w-px bg-cyan-300/30 xl:hidden" />
+                      <div className="mx-auto my-3 h-8 w-px rounded-full bg-gradient-to-b from-cyan-300/10 via-cyan-300/45 to-cyan-300/10 xl:hidden" />
                     </>
                   )}
                 </motion.div>
