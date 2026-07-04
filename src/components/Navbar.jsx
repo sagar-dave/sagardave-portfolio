@@ -28,7 +28,7 @@ function Navbar() {
     if (!target) return;
 
     const navbarHeight = 72;
-    const sectionLandingOffset = window.innerWidth < 768 ? 45 : 65;
+    const sectionLandingOffset = window.innerWidth < 768 ? 25 : 45;
 
     const targetPosition =
       target.getBoundingClientRect().top +

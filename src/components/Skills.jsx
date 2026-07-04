@@ -69,6 +69,30 @@ const capabilityStats = [
 ];
 
 function Skills() {
+  const handleContactClick = (event) => {
+    event.preventDefault();
+
+    const target = document.querySelector("#contact");
+
+    if (!target) return;
+
+    const navbarHeight = 72;
+    const sectionLandingOffset = window.innerWidth < 768 ? 25 : 45;
+
+    const targetPosition =
+      target.getBoundingClientRect().top +
+      window.scrollY -
+      navbarHeight +
+      sectionLandingOffset;
+
+    window.history.pushState(null, "", "#contact");
+
+    window.scrollTo({
+      top: targetPosition,
+      behavior: "smooth",
+    });
+  };
+
   return (
     <section
       id="skills"
@@ -206,6 +230,7 @@ function Skills() {
 
               <a
                 href="#contact"
+                onClick={handleContactClick}
                 className="inline-flex justify-center rounded-full border border-cyan-400/30 px-5 py-3 text-sm font-semibold text-cyan-200 transition hover:bg-cyan-400/10 hover:text-cyan-100"
               >
                 Let’s connect
